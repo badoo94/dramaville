@@ -15,6 +15,13 @@
       "when": 1795836818807,
       "tag": "0001_cloud_catalog_import_and_apishort_health",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795909327133,
+      "tag": "0002_admin_catalogue_settings_secure_access",
+      "breakpoints": true
     }
   ]
 }

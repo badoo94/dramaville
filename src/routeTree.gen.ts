@@ -9,22 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as SuccChar232sAfrodramaMoisRouteImport } from './routes/succès-afrodrama-mois'
-import { Route as SuccChar232sAfrodramaSemaineRouteImport } from './routes/succès-afrodrama-semaine'
-import { Route as SuccChar232sGeneralMoisRouteImport } from './routes/succès-general-mois'
-import { Route as SuccChar232sGeneralSemaineRouteImport } from './routes/succès-general-semaine'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedSuccChar232sAfrodramaMoisRouteImport } from './routes/_authenticated/succès-afrodrama-mois'
+import { Route as AuthenticatedSuccChar232sAfrodramaSemaineRouteImport } from './routes/_authenticated/succès-afrodrama-semaine'
+import { Route as AuthenticatedSuccChar232sGeneralMoisRouteImport } from './routes/_authenticated/succès-general-mois'
+import { Route as AuthenticatedSuccChar232sGeneralSemaineRouteImport } from './routes/_authenticated/succès-general-semaine'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -32,112 +27,113 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SuccChar232sAfrodramaMoisRoute =
-  SuccChar232sAfrodramaMoisRouteImport.update({
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSuccChar232sAfrodramaMoisRoute =
+  AuthenticatedSuccChar232sAfrodramaMoisRouteImport.update({
     id: '/succès-afrodrama-mois',
     path: '/succès-afrodrama-mois',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const SuccChar232sAfrodramaSemaineRoute =
-  SuccChar232sAfrodramaSemaineRouteImport.update({
+const AuthenticatedSuccChar232sAfrodramaSemaineRoute =
+  AuthenticatedSuccChar232sAfrodramaSemaineRouteImport.update({
     id: '/succès-afrodrama-semaine',
     path: '/succès-afrodrama-semaine',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const SuccChar232sGeneralMoisRoute = SuccChar232sGeneralMoisRouteImport.update({
-  id: '/succès-general-mois',
-  path: '/succès-general-mois',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SuccChar232sGeneralSemaineRoute =
-  SuccChar232sGeneralSemaineRouteImport.update({
+const AuthenticatedSuccChar232sGeneralMoisRoute =
+  AuthenticatedSuccChar232sGeneralMoisRouteImport.update({
+    id: '/succès-general-mois',
+    path: '/succès-general-mois',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSuccChar232sGeneralSemaineRoute =
+  AuthenticatedSuccChar232sGeneralSemaineRouteImport.update({
     id: '/succès-general-semaine',
     path: '/succès-general-semaine',
-    getParentRoute: () => rootRouteImport,
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
-  '/succès-afrodrama-mois': typeof SuccChar232sAfrodramaMoisRoute
-  '/succès-afrodrama-semaine': typeof SuccChar232sAfrodramaSemaineRoute
-  '/succès-general-mois': typeof SuccChar232sGeneralMoisRoute
-  '/succès-general-semaine': typeof SuccChar232sGeneralSemaineRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/succès-afrodrama-mois': typeof AuthenticatedSuccChar232sAfrodramaMoisRoute
+  '/succès-afrodrama-semaine': typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
+  '/succès-general-mois': typeof AuthenticatedSuccChar232sGeneralMoisRoute
+  '/succès-general-semaine': typeof AuthenticatedSuccChar232sGeneralSemaineRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
-  '/succès-afrodrama-mois': typeof SuccChar232sAfrodramaMoisRoute
-  '/succès-afrodrama-semaine': typeof SuccChar232sAfrodramaSemaineRoute
-  '/succès-general-mois': typeof SuccChar232sGeneralMoisRoute
-  '/succès-general-semaine': typeof SuccChar232sGeneralSemaineRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/succès-afrodrama-mois': typeof AuthenticatedSuccChar232sAfrodramaMoisRoute
+  '/succès-afrodrama-semaine': typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
+  '/succès-general-mois': typeof AuthenticatedSuccChar232sGeneralMoisRoute
+  '/succès-general-semaine': typeof AuthenticatedSuccChar232sGeneralSemaineRoute
+  '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/succès-afrodrama-mois': typeof SuccChar232sAfrodramaMoisRoute
-  '/succès-afrodrama-semaine': typeof SuccChar232sAfrodramaSemaineRoute
-  '/succès-general-mois': typeof SuccChar232sGeneralMoisRoute
-  '/succès-general-semaine': typeof SuccChar232sGeneralSemaineRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/succès-afrodrama-mois': typeof AuthenticatedSuccChar232sAfrodramaMoisRoute
+  '/_authenticated/succès-afrodrama-semaine': typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
+  '/_authenticated/succès-general-mois': typeof AuthenticatedSuccChar232sGeneralMoisRoute
+  '/_authenticated/succès-general-semaine': typeof AuthenticatedSuccChar232sGeneralSemaineRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
     | '/auth'
+    | '/admin'
     | '/succès-afrodrama-mois'
     | '/succès-afrodrama-semaine'
     | '/succès-general-mois'
     | '/succès-general-semaine'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/admin'
     | '/auth'
+    | '/admin'
     | '/succès-afrodrama-mois'
     | '/succès-afrodrama-semaine'
     | '/succès-general-mois'
     | '/succès-general-semaine'
+    | '/'
   id:
     | '__root__'
-    | '/'
-    | '/admin'
+    | '/_authenticated'
     | '/auth'
-    | '/succès-afrodrama-mois'
-    | '/succès-afrodrama-semaine'
-    | '/succès-general-mois'
-    | '/succès-general-semaine'
+    | '/_authenticated/admin'
+    | '/_authenticated/succès-afrodrama-mois'
+    | '/_authenticated/succès-afrodrama-semaine'
+    | '/_authenticated/succès-general-mois'
+    | '/_authenticated/succès-general-semaine'
+    | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
-  SuccChar232sAfrodramaMoisRoute: typeof SuccChar232sAfrodramaMoisRoute
-  SuccChar232sAfrodramaSemaineRoute: typeof SuccChar232sAfrodramaSemaineRoute
-  SuccChar232sGeneralMoisRoute: typeof SuccChar232sGeneralMoisRoute
-  SuccChar232sGeneralSemaineRoute: typeof SuccChar232sGeneralSemaineRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -147,45 +143,79 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/succès-afrodrama-mois': {
-      id: '/succès-afrodrama-mois'
+    '/_authenticated/': {
+      id: '/_authenticated/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/succès-afrodrama-mois': {
+      id: '/_authenticated/succès-afrodrama-mois'
       path: '/succès-afrodrama-mois'
       fullPath: '/succès-afrodrama-mois'
-      preLoaderRoute: typeof SuccChar232sAfrodramaMoisRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedSuccChar232sAfrodramaMoisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/succès-afrodrama-semaine': {
-      id: '/succès-afrodrama-semaine'
+    '/_authenticated/succès-afrodrama-semaine': {
+      id: '/_authenticated/succès-afrodrama-semaine'
       path: '/succès-afrodrama-semaine'
       fullPath: '/succès-afrodrama-semaine'
-      preLoaderRoute: typeof SuccChar232sAfrodramaSemaineRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedSuccChar232sAfrodramaSemaineRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/succès-general-mois': {
-      id: '/succès-general-mois'
+    '/_authenticated/succès-general-mois': {
+      id: '/_authenticated/succès-general-mois'
       path: '/succès-general-mois'
       fullPath: '/succès-general-mois'
-      preLoaderRoute: typeof SuccChar232sGeneralMoisRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedSuccChar232sGeneralMoisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/succès-general-semaine': {
-      id: '/succès-general-semaine'
+    '/_authenticated/succès-general-semaine': {
+      id: '/_authenticated/succès-general-semaine'
       path: '/succès-general-semaine'
       fullPath: '/succès-general-semaine'
-      preLoaderRoute: typeof SuccChar232sGeneralSemaineRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedSuccChar232sGeneralSemaineRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedSuccChar232sAfrodramaMoisRoute: typeof AuthenticatedSuccChar232sAfrodramaMoisRoute
+  AuthenticatedSuccChar232sAfrodramaSemaineRoute: typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
+  AuthenticatedSuccChar232sGeneralMoisRoute: typeof AuthenticatedSuccChar232sGeneralMoisRoute
+  AuthenticatedSuccChar232sGeneralSemaineRoute: typeof AuthenticatedSuccChar232sGeneralSemaineRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedSuccChar232sAfrodramaMoisRoute:
+    AuthenticatedSuccChar232sAfrodramaMoisRoute,
+  AuthenticatedSuccChar232sAfrodramaSemaineRoute:
+    AuthenticatedSuccChar232sAfrodramaSemaineRoute,
+  AuthenticatedSuccChar232sGeneralMoisRoute:
+    AuthenticatedSuccChar232sGeneralMoisRoute,
+  AuthenticatedSuccChar232sGeneralSemaineRoute:
+    AuthenticatedSuccChar232sGeneralSemaineRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
-  SuccChar232sAfrodramaMoisRoute: SuccChar232sAfrodramaMoisRoute,
-  SuccChar232sAfrodramaSemaineRoute: SuccChar232sAfrodramaSemaineRoute,
-  SuccChar232sGeneralMoisRoute: SuccChar232sGeneralMoisRoute,
-  SuccChar232sGeneralSemaineRoute: SuccChar232sGeneralSemaineRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

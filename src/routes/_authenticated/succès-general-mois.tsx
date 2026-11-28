@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PlanSuccess } from "@/components/PlanSuccess";
 
 // Secret post-payment landing: never linked from the public app.
-export const Route = createFileRoute("/succès-general-mois")({
+export const Route = createFileRoute("/_authenticated/succès-general-mois")({
   ssr: false,
   head: () => ({
     meta: [

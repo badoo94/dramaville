@@ -47,6 +47,56 @@ export type Database = {
         }
         Relationships: []
       }
+      app_settings: {
+        Row: {
+          api_visible: boolean
+          episode_cost: number
+          id: number
+          logo_url: string
+          manual_visible: boolean
+        }
+        Insert: {
+          api_visible?: boolean
+          episode_cost?: number
+          id?: number
+          logo_url?: string
+          manual_visible?: boolean
+        }
+        Update: {
+          api_visible?: boolean
+          episode_cost?: number
+          id?: number
+          logo_url?: string
+          manual_visible?: boolean
+        }
+        Relationships: []
+      }
+      episode_unlocks: {
+        Row: {
+          episode_id: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          episode_id: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          episode_id?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "episode_unlocks_episode_id_fkey"
+            columns: ["episode_id"]
+            isOneToOne: false
+            referencedRelation: "episodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       episodes: {
         Row: {
           created_at: string
@@ -97,28 +147,40 @@ export type Database = {
       }
       plans: {
         Row: {
+          benefits: string
+          cta_label: string
           days: number
+          description: string
           id: string
           is_active: boolean
           name: string
+          payment_url: string
           price_label: string
           scope: string
           sort_order: number
         }
         Insert: {
+          benefits?: string
+          cta_label?: string
           days: number
+          description?: string
           id: string
           is_active?: boolean
           name: string
+          payment_url?: string
           price_label?: string
           scope: string
           sort_order?: number
         }
         Update: {
+          benefits?: string
+          cta_label?: string
           days?: number
+          description?: string
           id?: string
           is_active?: boolean
           name?: string
+          payment_url?: string
           price_label?: string
           scope?: string
           sort_order?: number
@@ -247,6 +309,7 @@ export type Database = {
         Row: {
           category: string
           created_at: string
+          download_enabled: boolean
           episode_count: number
           external_id: string | null
           has_seasons: boolean
@@ -261,6 +324,7 @@ export type Database = {
         Insert: {
           category?: string
           created_at?: string
+          download_enabled?: boolean
           episode_count?: number
           external_id?: string | null
           has_seasons?: boolean
@@ -275,6 +339,7 @@ export type Database = {
         Update: {
           category?: string
           created_at?: string
+          download_enabled?: boolean
           episode_count?: number
           external_id?: string | null
           has_seasons?: boolean
@@ -352,6 +417,8 @@ export type Database = {
       admin_exists: { Args: never; Returns: boolean }
       apply_referral: { Args: { _code: string }; Returns: boolean }
       claim_first_admin: { Args: never; Returns: boolean }
+      delete_series: { Args: { _series_id: string }; Returns: undefined }
+      episode_access: { Args: { _episode_id: string }; Returns: boolean }
       grant_plan: { Args: { _plan_id: string }; Returns: string }
       has_role: {
         Args: {
@@ -364,7 +431,20 @@ export type Database = {
         Args: { _episodes: Json; _series: Json }
         Returns: string
       }
+      series_visible: { Args: { _series_id: string }; Returns: boolean }
       spend_coins: { Args: { _amount: number }; Returns: number }
+      unlock_episode: { Args: { _episode_id: string }; Returns: number }
+      watch_episodes: {
+        Args: { _series_id: string }
+        Returns: {
+          id: string
+          is_free: boolean
+          number: number
+          season_id: string
+          title: string
+          video_url: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"

@@ -19,6 +19,7 @@ export interface DramaItem {
   /** Set for series stored in the app catalogue (imported or manual). */
   seriesId?: string;
   hasSeasons?: boolean;
+  downloadEnabled?: boolean;
   scope?: "afro" | "general";
 }
 

@@ -17,16 +17,16 @@ const catalogQueryOptions = () =>
     staleTime: 60_000,
   });
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
-      { title: "DramaBox FR — Séries Courtes en Streaming HD" },
+      { title: "Afro Drama Hub — Catalogue de séries" },
       {
         name: "description",
         content:
-          "Découvrez toutes les séries courtes DramaBox en français : tendances, Pour Vous en 9:16, classement Top 10, Ma Liste et récompenses.",
+          "Découvrez toutes les séries courtes DramaBox en français : tendances, Pour Vous en 9:16, classement Top 10, Ma Liste et parrainage.",
       },
-      { property: "og:title", content: "DramaBox FR — Séries Courtes en Streaming HD" },
+      { property: "og:title", content: "Afro Drama Hub — Catalogue de séries" },
       {
         property: "og:description",
         content:

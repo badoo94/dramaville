@@ -12,7 +12,7 @@ import { PlansTab } from "@/components/admin/PlansTab";
 import { ReferralTab } from "@/components/admin/ReferralTab";
 
 // Hidden console: no public link points here; reach it by typing /admin.
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/_authenticated/admin")({
   ssr: false,
   head: () => ({
     meta: [
