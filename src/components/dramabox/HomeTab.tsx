@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Crown, Flame, Play, Search, Sparkles, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { dbSeriesQuery } from "@/lib/series";
+
 import { searchDramas } from "@/lib/dramabox.functions";
 import type { DramaCatalogResponse, DramaItem } from "@/lib/dramabox.types";
 import { useAppStore } from "@/lib/app-store";
@@ -23,15 +23,14 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
   const [searchInput, setSearchInput] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [heroIdx, setHeroIdx] = useState(0);
-  const dbSeries = useQuery(dbSeriesQuery);
   const dbGroups = useMemo(() => {
     const map = new Map<string, DramaItem[]>();
-    for (const d of dbSeries.data ?? []) {
+    for (const d of catalog.recommend) {
       const key = d.tags[0] ?? "Séries";
       map.set(key, [...(map.get(key) ?? []), d]);
     }
     return [...map.entries()].sort(([a], [b]) => (/afro/i.test(a) ? -1 : /afro/i.test(b) ? 1 : a.localeCompare(b)));
-  }, [dbSeries.data]);
+  }, [catalog.recommend]);
 
   const heroItems = useMemo(() => catalog.trending.slice(0, 4), [catalog.trending]);
 
@@ -49,12 +48,11 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
   }, [heroItems.length]);
 
   const searchQuery = useQuery({
-    queryKey: ["dramabox-search", debouncedQuery, state.customApiKey],
+    queryKey: ["cloud-search", debouncedQuery],
     queryFn: () =>
       searchDramas({
         data: {
           query: debouncedQuery,
-          ...(state.customApiKey ? { apiKey: state.customApiKey } : {}),
         },
       }),
     enabled: debouncedQuery.length >= 2,
@@ -175,7 +173,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
         </section>
       ) : (
         <div className="space-y-6 px-4 pt-4">
-          {catalog.source === "fallback" && catalog.notice && (
+          {catalog.notice && (
             <div className="rounded-xl border border-vip/30 bg-vip/10 px-3 py-2 text-xs text-vip">
               {catalog.notice}
             </div>

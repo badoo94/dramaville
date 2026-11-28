@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      apishort_health: {
+        Row: {
+          http_status: number | null
+          limit_count: number | null
+          observed_at: string
+          remaining_count: number | null
+          reset_at: string | null
+          scope_id: string
+          status: string
+          used_count: number | null
+        }
+        Insert: {
+          http_status?: number | null
+          limit_count?: number | null
+          observed_at?: string
+          remaining_count?: number | null
+          reset_at?: string | null
+          scope_id: string
+          status: string
+          used_count?: number | null
+        }
+        Update: {
+          http_status?: number | null
+          limit_count?: number | null
+          observed_at?: string
+          remaining_count?: number | null
+          reset_at?: string | null
+          scope_id?: string
+          status?: string
+          used_count?: number | null
+        }
+        Relationships: []
+      }
       episodes: {
         Row: {
           created_at: string
@@ -326,6 +359,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      import_apishort_series: {
+        Args: { _episodes: Json; _series: Json }
+        Returns: string
       }
       spend_coins: { Args: { _amount: number }; Returns: number }
     }

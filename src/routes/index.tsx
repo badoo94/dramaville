@@ -10,11 +10,11 @@ import { RankingTab } from "@/components/dramabox/RankingTab";
 import { ProfileTab } from "@/components/dramabox/ProfileTab";
 import { DramaOverlays } from "@/components/dramabox/DramaOverlays";
 
-const catalogQueryOptions = (apiKey?: string) =>
+const catalogQueryOptions = () =>
   queryOptions({
-    queryKey: ["dramabox-catalog", apiKey ?? "default"],
-    queryFn: () => getDramaCatalog({ data: apiKey ? { apiKey } : {} }),
-    staleTime: 5 * 60 * 1000,
+    queryKey: ["cloud-catalog"],
+    queryFn: () => getDramaCatalog({ data: {} }),
+    staleTime: 60_000,
   });
 
 export const Route = createFileRoute("/")({
@@ -57,9 +57,9 @@ function DramaBoxApp() {
 }
 
 function DramaBoxShell() {
-  const { state, activeTab, setActiveTab } = useAppStore();
+  const { activeTab, setActiveTab } = useAppStore();
   const { data: catalog } = useSuspenseQuery(
-    catalogQueryOptions(state.customApiKey || undefined),
+    catalogQueryOptions(),
   );
 
   return (
@@ -69,7 +69,7 @@ function DramaBoxShell() {
         {activeTab === "foryou" && <ForYouTab catalog={catalog} />}
         {activeTab === "playlist" && <PlaylistTab />}
         {activeTab === "ranking" && <RankingTab catalog={catalog} />}
-        {activeTab === "profile" && <ProfileTab apiSource={catalog.source} />}
+        {activeTab === "profile" && <ProfileTab />}
       </main>
 
       {/* Persistent bottom tab bar */}

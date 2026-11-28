@@ -40,22 +40,22 @@ export interface DramaCatalogResponse {
   newest: DramaItem[];
   popular: DramaItem[];
   dubbing: DramaItem[];
-  source: "live" | "fallback";
+  source: "live" | "fallback" | "cloud";
   notice?: string;
 }
 
 export interface DramaSearchResponse {
   items: DramaItem[];
-  source: "live" | "fallback";
+  source: "live" | "fallback" | "cloud";
 }
 
 export interface DramaDetailResponse {
   drama: DramaItem;
-  source: "live" | "fallback";
+  source: "live" | "fallback" | "cloud";
 }
 
 export interface DramaEpisodesResponse {
   bookId: string;
   episodes: DramaEpisode[];
-  source: "live" | "fallback";
+  source: "live" | "fallback" | "cloud";
 }

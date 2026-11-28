@@ -6,11 +6,11 @@ export const Route = createFileRoute("/succès-general-semaine")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Paiement confirmé" },
+      { title: "Paiement Général hebdomadaire confirmé — Afro Drama Hub" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "description", content: "Activation de votre accès VIP." },
-      { property: "og:title", content: "Paiement confirmé" },
-      { property: "og:description", content: "Activation de votre accès VIP." },
+      { name: "description", content: "Confirmation du paiement et activation de votre accès VIP Général hebdomadaire." },
+      { property: "og:title", content: "Paiement Général hebdomadaire confirmé — Afro Drama Hub" },
+      { property: "og:description", content: "Confirmation du paiement et activation de votre accès VIP Général hebdomadaire." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

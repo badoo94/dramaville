@@ -16,10 +16,10 @@ export const Route = createFileRoute("/admin")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Console /admin" },
+      { title: "Console administrateur — Afro Drama Hub" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: "Console privée." },
-      { property: "og:title", content: "Console /admin" },
+      { property: "og:title", content: "Console administrateur — Afro Drama Hub" },
       { property: "og:description", content: "Console privée." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -1,22 +1,17 @@
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import {
   Bell,
   Check,
   Coins,
   Crown,
-  KeyRound,
   PlayCircle,
-  Settings,
   Share2,
 } from "lucide-react";
 import { toast } from "sonner";
-import { testDramaApiKey } from "@/lib/dramabox.functions";
 import { useAppStore } from "@/lib/app-store";
 import { AccountStatus, ReferralPanel, VipPlansPanel } from "./AccountPanels";
 
-type ProfileSection = "rewards" | "vip" | "api";
+type ProfileSection = "rewards" | "vip";
 
 const CHECKIN_DAYS = [
   { day: 1, reward: 40 },
@@ -57,44 +52,18 @@ const COIN_PACKS = [
   { id: "pack-2500", coins: 2500, bonus: "+500 offerts", price: "19,99 €" },
 ];
 
-export function ProfileTab({ apiSource }: { apiSource: "live" | "fallback" }) {
-  const queryClient = useQueryClient();
+export function ProfileTab() {
   const {
     state,
     performDailyCheckIn,
     claimMission,
     addCoins,
-    setCustomApiKey,
     totalCoins,
   } = useAppStore();
 
   const [section, setSection] = useState<ProfileSection>("rewards");
-  const [keyInput, setKeyInput] = useState(state.customApiKey);
-  const [testingKey, setTestingKey] = useState(false);
-  const runKeyTest = useServerFn(testDramaApiKey);
-
   const today = new Date().toISOString().slice(0, 10);
   const checkedInToday = state.lastCheckInDate === today;
-
-  async function handleSaveAndTestKey(e: React.FormEvent) {
-    e.preventDefault();
-    const cleaned = keyInput.trim();
-    setCustomApiKey(cleaned);
-    setTestingKey(true);
-    try {
-      const res = await runKeyTest({ data: cleaned ? { apiKey: cleaned } : {} });
-      if (res.ok) {
-        toast.success(res.message);
-      } else {
-        toast.warning(res.message);
-      }
-      await queryClient.invalidateQueries({ queryKey: ["dramabox-catalog"] });
-    } catch {
-      toast.error("Impossible de vérifier la clé API pour le moment.");
-    } finally {
-      setTestingKey(false);
-    }
-  }
 
   return (
     <div className="pb-24">
@@ -127,18 +96,7 @@ export function ProfileTab({ apiSource }: { apiSource: "live" | "fallback" }) {
               )}
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setSection(section === "api" ? "rewards" : "api")}
-            aria-label="Configuration API DramaBox"
-            className={`flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
-              section === "api"
-                ? "border-primary bg-primary/15 text-primary"
-                : "border-border bg-surface text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Settings className="h-4 w-4" />
-          </button>
+
         </div>
       </header>
 
@@ -301,66 +259,7 @@ export function ProfileTab({ apiSource }: { apiSource: "live" | "fallback" }) {
           </section>
         )}
 
-        {section === "api" && (
-          <section className="rounded-2xl border border-border bg-surface p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-sm font-extrabold text-foreground">
-                <KeyRound className="h-4 w-4 text-primary" /> Configuration API DramaBox
-              </h2>
-              <span
-                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                  apiSource === "live"
-                    ? "bg-emerald-500/15 text-emerald-400"
-                    : "bg-vip/15 text-vip"
-                }`}
-              >
-                {apiSource === "live" ? "APIShort En Direct" : "Mode Secours"}
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">
-              Tous les endpoints DramaBox utilisent la langue française (lang=fr). Laissez vide pour
-              utiliser la clé serveur par défaut.
-            </p>
-            <form onSubmit={handleSaveAndTestKey} className="mt-3 space-y-3">
-              <div>
-                <label htmlFor="apishort-key" className="block text-xs font-bold text-foreground">
-                  Clé APIShort (optionnelle)
-                </label>
-                <input
-                  id="apishort-key"
-                  type="password"
-                  value={keyInput}
-                  onChange={(e) => setKeyInput(e.target.value)}
-                  placeholder="vbs_..."
-                  className="mt-1 h-10 w-full rounded-xl border border-border bg-surface-elevated px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="submit"
-                  disabled={testingKey}
-                  className="rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:opacity-95 disabled:opacity-50"
-                >
-                  {testingKey ? "Vérification..." : "Enregistrer et tester"}
-                </button>
-                {state.customApiKey && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setKeyInput("");
-                      setCustomApiKey("");
-                      queryClient.invalidateQueries({ queryKey: ["dramabox-catalog"] });
-                      toast("Clé par défaut restaurée");
-                    }}
-                    className="rounded-full border border-border px-3.5 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground"
-                  >
-                    Réinitialiser
-                  </button>
-                )}
-              </div>
-            </form>
-          </section>
-        )}
+
       </div>
     </div>
   );

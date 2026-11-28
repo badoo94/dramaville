@@ -37,3 +37,7 @@ use the editor.
 - VIP is scoped: Afro Drama plan unlocks series whose category contains "Afro"; General plan unlocks the rest (`hasVipAccess`). Why: two catalogues, four plans.
 - Uploaded media goes to the private `media` bucket, served via long-lived signed URLs (public buckets are blocked in this workspace).
 - Plan crediting and referral rewards run only in SECURITY DEFINER SQL functions (`grant_plan`, `apply_referral`, `spend_coins`); profiles' coins/VIP columns are not client-writable.
+
+- Public catalogue, search, detail and episode server functions use a publishable Cloud client and published-only reads, never APIShort. Why: visitor actions must not consume provider quota.
+- APIShort health is persisted from explicit admin requests only; missing provider quota/reset fields stay unknown. Why: status views must not consume calls or fabricate balances.
+- APIShort imports use the authenticated atomic import_apishort_series SQL function, rejecting missing/incomplete episode URLs before saving. Why: failed imports must not publish unusable series or destroy earlier episodes.

@@ -5,7 +5,6 @@ import {
   fetchDramaDetailServer,
   fetchDramaEpisodesServer,
   searchDramasServer,
-  testApiKeyServer,
 } from "./dramabox.server";
 
 const apiKeySchema = z.object({
@@ -14,26 +13,23 @@ const apiKeySchema = z.object({
 
 export const getDramaCatalog = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => apiKeySchema.parse(d ?? {}))
-  .handler(async ({ data }) => fetchDramaCatalogServer(data.apiKey));
+  .handler(async () => fetchDramaCatalogServer());
 
 export const searchDramas = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) =>
     z.object({ query: z.string().max(120), apiKey: z.string().max(256).optional() }).parse(d),
   )
-  .handler(async ({ data }) => searchDramasServer(data.query, data.apiKey));
+  .handler(async ({ data }) => searchDramasServer(data.query));
 
 export const getDramaDetail = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) =>
     z.object({ bookId: z.string().min(1).max(64), apiKey: z.string().max(256).optional() }).parse(d),
   )
-  .handler(async ({ data }) => fetchDramaDetailServer(data.bookId, data.apiKey));
+  .handler(async ({ data }) => fetchDramaDetailServer(data.bookId));
 
 export const getDramaEpisodes = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) =>
     z.object({ bookId: z.string().min(1).max(64), apiKey: z.string().max(256).optional() }).parse(d),
   )
-  .handler(async ({ data }) => fetchDramaEpisodesServer(data.bookId, data.apiKey));
+  .handler(async ({ data }) => fetchDramaEpisodesServer(data.bookId));
 
-export const testDramaApiKey = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => apiKeySchema.parse(d ?? {}))
-  .handler(async ({ data }) => testApiKeyServer(data.apiKey));

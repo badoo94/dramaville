@@ -1,46 +1,52 @@
-import { APISHORT_BASE_URL, getProvider } from "./apishort";
+import { APISHORT_BASE_URL, getProvider } from './apishort';
+import { responseHealth, type ApiHealth } from './apishort-health';
 
-/** Server key first from the APISHORT_KEY secret; admin-entered key overrides for tests. */
 export function resolveApishortKey(override?: string): string | undefined {
-  const o = override?.trim();
-  if (o) return o;
-  return process.env["APISHORT_KEY"]?.trim() || process.env["APISHORT_API_KEY"]?.trim() || undefined;
+  return override?.trim() || process.env['APISHORT_KEY']?.trim() || process.env['APISHORT_API_KEY']?.trim() || undefined;
 }
-
-/** Centralised APIShort HTTP client: injects X-API-Key (and api_key) on every call. */
-export async function apishortRequest(
-  providerId: string,
-  endpointKey: string,
-  values: Record<string, string>,
-  apiKey: string | undefined,
-): Promise<unknown> {
+export async function recordApishortHealth(scope: string, health: ApiHealth) {
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { error } = await supabaseAdmin.from('apishort_health').upsert({
+    scope_id: scope, status: health.status, http_status: health.httpStatus,
+    limit_count: health.limit, used_count: health.used, remaining_count: health.remaining,
+    reset_at: health.resetAt, observed_at: health.observedAt,
+  });
+  if (error) throw new Error('Impossible de sauvegarder le statut APIShort');
+}
+/** Only called after admin authorization. One HTTP request, no retries or alias fallbacks. */
+export async function apishortRequest(providerId: string, endpointKey: string, values: Record<string, string>, apiKey: string | undefined, scope = 'server'): Promise<unknown> {
   const provider = getProvider(providerId);
   const ep = provider?.endpoints[endpointKey];
   if (!provider || !ep) throw new Error(`Endpoint inconnu ${providerId}/${endpointKey}`);
-  if (!apiKey) throw new Error("Aucune clé APIShort configurée");
+  if (!apiKey) throw new Error('Aucune clé APIShort configurée');
   const used = new Set<string>();
   const path = ep.path.replace(/\{(\w+)\}/g, (_, name: string) => {
     used.add(name);
-    return encodeURIComponent(values[name] ?? values["id"] ?? (name === "page" ? "1" : ""));
+    return encodeURIComponent(values[name] ?? values['id'] ?? (name === 'page' ? '1' : ''));
   });
   const url = new URL(`${APISHORT_BASE_URL}${provider.base}${path}`);
   for (const p of ep.params ?? []) {
-    if (used.has(p)) continue;
-    const v = values[p];
-    if (v !== undefined && v !== "") url.searchParams.set(p, v);
+    if (!used.has(p) && values[p] !== undefined && values[p] !== '') url.searchParams.set(p, values[p]);
   }
-  url.searchParams.set("api_key", apiKey);
+  url.searchParams.set('api_key', apiKey);
   const controller = new AbortController();
-  const t = setTimeout(() => controller.abort(), 12000);
+  const timer = setTimeout(() => controller.abort(), 12000);
   try {
-    const res = await fetch(url, {
-      headers: { "X-API-Key": apiKey, Accept: "application/json" },
-      signal: controller.signal,
-    });
-    if (res.status === 429) throw new Error("Quota APIShort atteint pour aujourd'hui (429)");
+    let res: Response;
+    try {
+      res = await fetch(url, { headers: { 'X-API-Key': apiKey, Accept: 'application/json' }, signal: controller.signal });
+    } catch {
+      await recordApishortHealth(scope, { status: 'error', httpStatus: null, limit: null, used: null, remaining: null, resetAt: null, observedAt: new Date().toISOString() });
+      throw new Error('APIShort injoignable ou délai dépassé');
+    }
+    const raw: unknown = await res.json().catch(() => null);
+    await recordApishortHealth(scope, responseHealth(res.status, res.headers, raw));
+    if (res.status === 429) throw new Error('Quota APIShort épuisé (HTTP 429)');
+    if (res.status === 401 || res.status === 403) throw new Error('Clé APIShort refusée');
     if (!res.ok) throw new Error(`APIShort HTTP ${res.status}`);
-    return await res.json();
+    if (raw === null) throw new Error('Réponse APIShort non valide');
+    return raw;
   } finally {
-    clearTimeout(t);
+    clearTimeout(timer);
   }
 }
