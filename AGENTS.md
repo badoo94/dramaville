@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- `/admin` and the `/succès-*` routes are never linked from public UI; reach them only by URL. Why: owner wants a hidden console and secret payment callbacks.
+- Admin rights live in `public.user_roles` (checked with `has_role`); the first signed-in user may claim admin via `claim_first_admin()`. Why: avoid hardcoded credentials.
+- All APIShort calls go through `src/lib/apishort.server.ts` (X-API-Key + api_key); key = admin's local key if sent, else `APISHORT_KEY` secret. Why: one client, no key in code.
+- The 23-provider route registry is `src/lib/apishort-registry.json`; endpoint choice is derived from it in `src/lib/apishort.ts`. Why: keep routes data-driven.
+- VIP is scoped: Afro Drama plan unlocks series whose category contains "Afro"; General plan unlocks the rest (`hasVipAccess`). Why: two catalogues, four plans.
+- Uploaded media goes to the private `media` bucket, served via long-lived signed URLs (public buckets are blocked in this workspace).
+- Plan crediting and referral rewards run only in SECURITY DEFINER SQL functions (`grant_plan`, `apply_referral`, `spend_coins`); profiles' coins/VIP columns are not client-writable.

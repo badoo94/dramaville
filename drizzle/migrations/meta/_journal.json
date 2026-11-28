@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795830692318,
+      "tag": "0000_afro_drama_core",
+      "breakpoints": true
+    }
+  ]
+}
