@@ -1,3 +1,6 @@
+import { useNavigate } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { settingsQuery } from "@/lib/settings";
 import { useEffect, useMemo, useState } from "react";
 import { Crown, Flame, Play, Search, Sparkles, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -18,7 +21,9 @@ const CATEGORIES: { id: HomeCategory; label: string }[] = [
 ];
 
 export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
-  const { state, openDetail, openPlayer, setActiveTab } = useAppStore();
+  const { openDetail, openPlayer, setActiveTab } = useAppStore();
+  const settings = useQuery(settingsQuery);
+  const navigate = useNavigate();
   const [category, setCategory] = useState<HomeCategory>("foryou");
   const [searchInput, setSearchInput] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -81,7 +86,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
       <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-border px-4 pt-3 pb-2.5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/30">
-            <Play className="h-4 w-4 fill-current ml-0.5" />
+            {settings.data?.logo_url ? <img src={settings.data.logo_url} alt="Logo Afro Drama Hub" className="h-full w-full object-contain" /> : <Play className="h-4 w-4 fill-current ml-0.5" />}
           </div>
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -94,24 +99,24 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
               className="h-9 w-full rounded-full bg-surface-elevated border border-border pl-9 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
             />
             {searchInput && (
-              <button
+              <Button
                 type="button"
                 onClick={() => setSearchInput("")}
                 aria-label="Effacer la recherche"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
-              </button>
+              </Button>
             )}
           </div>
-          <button
+          <Button
             type="button"
-            onClick={() => setActiveTab("profile")}
+            onClick={() => void navigate({ to: "/tarifs" })}
             className="flex h-9 shrink-0 items-center gap-1 rounded-full bg-vip/15 border border-vip/35 px-2.5 text-xs font-bold text-vip hover:bg-vip/25 transition-colors"
           >
             <Crown className="h-3.5 w-3.5" />
-            <span>{state.isVip ? "VIP" : "VIP"}</span>
-          </button>
+            <span>VIP</span>
+          </Button>
         </div>
 
         {/* Category tabs */}
@@ -119,7 +124,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
           {CATEGORIES.map((cat) => {
             const active = category === cat.id;
             return (
-              <button
+              <Button
                 key={cat.id}
                 type="button"
                 onClick={() => setCategory(cat.id)}
@@ -131,7 +136,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
                 {active && (
                   <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-primary" />
                 )}
-              </button>
+              </Button>
             );
           })}
         </nav>
@@ -207,24 +212,24 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
                     {hero.introduction}
                   </p>
                   <div className="mt-1 flex items-center gap-2">
-                    <button
+                    <Button
                       type="button"
                       onClick={() => openPlayer(hero, 0)}
                       className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95 transition-opacity"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
                       Regarder
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       type="button"
                       onClick={() => openDetail(hero)}
                       className="inline-flex items-center gap-1 rounded-full bg-surface-elevated/90 border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors"
                     >
                       Détails
-                    </button>
+                    </Button>
                     <div className="ml-auto flex items-center gap-1.5">
                       {heroItems.map((item, i) => (
-                        <button
+                        <Button
                           key={item.bookId}
                           type="button"
                           onClick={() => setHeroIdx(i)}
@@ -277,13 +282,13 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-foreground">
                 <Flame className="h-4 w-4 text-primary" /> En tendance
               </h2>
-              <button
+              <Button
                 type="button"
                 onClick={() => setActiveTab("ranking")}
                 className="text-xs font-semibold text-primary hover:underline"
               >
                 Voir le Top 10
-              </button>
+              </Button>
             </div>
             <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
               {catalog.trending.map((drama) => (
@@ -300,13 +305,13 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-foreground">
                 <Sparkles className="h-4 w-4 text-vip" /> Nouveautés DramaBox
               </h2>
-              <button
+              <Button
                 type="button"
                 onClick={() => setCategory("new")}
                 className="text-xs font-semibold text-primary hover:underline"
               >
                 Tout voir
-              </button>
+              </Button>
             </div>
             <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
               {catalog.newest.map((drama) => (

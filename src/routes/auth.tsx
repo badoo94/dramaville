@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { AuthCard } from "@/components/AuthCard";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -18,6 +19,13 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!user) return;
+    const target = window.sessionStorage.getItem("auth-destination");
+    window.sessionStorage.removeItem("auth-destination");
+    void navigate({ to: target && target.startsWith("/") && !target.startsWith("//") && !target.startsWith("/auth") ? target : "/", replace: true });
+  }, [user, navigate]);
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-background px-4">
       {user ? (

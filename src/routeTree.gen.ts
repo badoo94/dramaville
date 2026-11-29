@@ -17,6 +17,8 @@ import { Route as AuthenticatedSuccChar232sAfrodramaMoisRouteImport } from './ro
 import { Route as AuthenticatedSuccChar232sAfrodramaSemaineRouteImport } from './routes/_authenticated/succès-afrodrama-semaine'
 import { Route as AuthenticatedSuccChar232sGeneralMoisRouteImport } from './routes/_authenticated/succès-general-mois'
 import { Route as AuthenticatedSuccChar232sGeneralSemaineRouteImport } from './routes/_authenticated/succès-general-semaine'
+import { Route as AuthenticatedTarifsRouteImport } from './routes/_authenticated/tarifs'
+import { Route as AuthenticatedTarifsEditRouteImport } from './routes/_authenticated/tarifs-edit'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -61,6 +63,16 @@ const AuthenticatedSuccChar232sGeneralSemaineRoute =
     path: '/succès-general-semaine',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTarifsRoute = AuthenticatedTarifsRouteImport.update({
+  id: '/tarifs',
+  path: '/tarifs',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTarifsEditRoute = AuthenticatedTarifsEditRouteImport.update({
+  id: '/tarifs-edit',
+  path: '/tarifs-edit',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -70,6 +82,8 @@ export interface FileRoutesByFullPath {
   '/succès-afrodrama-semaine': typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
   '/succès-general-mois': typeof AuthenticatedSuccChar232sGeneralMoisRoute
   '/succès-general-semaine': typeof AuthenticatedSuccChar232sGeneralSemaineRoute
+  '/tarifs': typeof AuthenticatedTarifsRoute
+  '/tarifs-edit': typeof AuthenticatedTarifsEditRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
@@ -78,6 +92,8 @@ export interface FileRoutesByTo {
   '/succès-afrodrama-semaine': typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
   '/succès-general-mois': typeof AuthenticatedSuccChar232sGeneralMoisRoute
   '/succès-general-semaine': typeof AuthenticatedSuccChar232sGeneralSemaineRoute
+  '/tarifs': typeof AuthenticatedTarifsRoute
+  '/tarifs-edit': typeof AuthenticatedTarifsEditRoute
   '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
@@ -89,6 +105,8 @@ export interface FileRoutesById {
   '/_authenticated/succès-afrodrama-semaine': typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
   '/_authenticated/succès-general-mois': typeof AuthenticatedSuccChar232sGeneralMoisRoute
   '/_authenticated/succès-general-semaine': typeof AuthenticatedSuccChar232sGeneralSemaineRoute
+  '/_authenticated/tarifs': typeof AuthenticatedTarifsRoute
+  '/_authenticated/tarifs-edit': typeof AuthenticatedTarifsEditRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
@@ -101,6 +119,8 @@ export interface FileRouteTypes {
     | '/succès-afrodrama-semaine'
     | '/succès-general-mois'
     | '/succès-general-semaine'
+    | '/tarifs'
+    | '/tarifs-edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
@@ -109,6 +129,8 @@ export interface FileRouteTypes {
     | '/succès-afrodrama-semaine'
     | '/succès-general-mois'
     | '/succès-general-semaine'
+    | '/tarifs'
+    | '/tarifs-edit'
     | '/'
   id:
     | '__root__'
@@ -119,6 +141,8 @@ export interface FileRouteTypes {
     | '/_authenticated/succès-afrodrama-semaine'
     | '/_authenticated/succès-general-mois'
     | '/_authenticated/succès-general-semaine'
+    | '/_authenticated/tarifs'
+    | '/_authenticated/tarifs-edit'
     | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
@@ -185,6 +209,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSuccChar232sGeneralSemaineRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/tarifs': {
+      id: '/_authenticated/tarifs'
+      path: '/tarifs'
+      fullPath: '/tarifs'
+      preLoaderRoute: typeof AuthenticatedTarifsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tarifs-edit': {
+      id: '/_authenticated/tarifs-edit'
+      path: '/tarifs-edit'
+      fullPath: '/tarifs-edit'
+      preLoaderRoute: typeof AuthenticatedTarifsEditRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -194,6 +232,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSuccChar232sAfrodramaSemaineRoute: typeof AuthenticatedSuccChar232sAfrodramaSemaineRoute
   AuthenticatedSuccChar232sGeneralMoisRoute: typeof AuthenticatedSuccChar232sGeneralMoisRoute
   AuthenticatedSuccChar232sGeneralSemaineRoute: typeof AuthenticatedSuccChar232sGeneralSemaineRoute
+  AuthenticatedTarifsRoute: typeof AuthenticatedTarifsRoute
+  AuthenticatedTarifsEditRoute: typeof AuthenticatedTarifsEditRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
@@ -207,6 +247,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedSuccChar232sGeneralMoisRoute,
   AuthenticatedSuccChar232sGeneralSemaineRoute:
     AuthenticatedSuccChar232sGeneralSemaineRoute,
+  AuthenticatedTarifsRoute: AuthenticatedTarifsRoute,
+  AuthenticatedTarifsEditRoute: AuthenticatedTarifsEditRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 

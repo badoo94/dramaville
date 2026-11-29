@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Coins, Gift, PencilLine, Settings, Zap } from "lucide-react";
+import { Library, ImagePlus, Coins, Gift, PencilLine, Settings, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -9,6 +9,9 @@ import { AuthCard } from "@/components/AuthCard";
 import { ApiImportTab } from "@/components/admin/ApiImportTab";
 import { ManualAddTab } from "@/components/admin/ManualAddTab";
 import { PlansTab } from "@/components/admin/PlansTab";
+import { Button } from "@/components/ui/button";
+import { CatalogueTab } from "@/components/admin/CatalogueTab";
+import { AppSettingsTab } from "@/components/admin/AppSettingsTab";
 import { ReferralTab } from "@/components/admin/ReferralTab";
 
 // Hidden console: no public link points here; reach it by typing /admin.
@@ -28,12 +31,14 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
 });
 
-type Tab = "api" | "manual" | "plans" | "referral";
+type Tab = "api" | "manual" | "plans" | "referral" | "catalogue" | "settings";
 const TABS: { id: Tab; label: string; icon: typeof Zap }[] = [
+  { id: "catalogue", label: "Catalogue", icon: Library },
   { id: "api", label: "Import APIShort", icon: Zap },
   { id: "manual", label: "Ajout Manuel", icon: PencilLine },
   { id: "plans", label: "Tarifs & Plans", icon: Coins },
-  { id: "referral", label: "Parrainage", icon: Gift },
+  { id: "referral", label: "Points & Parrainage", icon: Gift },
+  { id: "settings", label: "Logo", icon: ImagePlus },
 ];
 
 function AdminPage() {
@@ -42,8 +47,9 @@ function AdminPage() {
     queryKey: ["admin-role", user?.id],
     enabled: !!user,
     queryFn: async () => {
+      if (!user) return { isAdmin: false, adminExists: true };
       const [{ data: isAdmin }, { data: exists }] = await Promise.all([
-        supabase.rpc("has_role", { _user_id: user!.id, _role: "admin" }),
+        supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }),
         supabase.rpc("admin_exists"),
       ]);
       return { isAdmin: !!isAdmin, adminExists: !!exists };
@@ -75,7 +81,7 @@ function AdminPage() {
           <div className="mt-8 rounded-2xl border border-border bg-surface p-5 text-center">
             <p className="text-sm">Ce compte n'a pas accès à la console.</p>
             {roleQuery.data && !roleQuery.data.adminExists && (
-              <button
+              <Button
                 type="button"
                 onClick={async () => {
                   const { data } = await supabase.rpc("claim_first_admin");
@@ -85,24 +91,26 @@ function AdminPage() {
                 className="mt-4 rounded-full bg-neon px-5 py-2 text-sm font-extrabold text-neon-foreground"
               >
                 Devenir le premier administrateur
-              </button>
+              </Button>
             )}
           </div>
         ) : (
           <>
-            <nav className="mt-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-border bg-surface p-1.5 sm:grid-cols-4">
+            <nav className="mt-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-border bg-surface p-1.5 sm:grid-cols-3">
               {TABS.map((t) => {
                 const Icon = t.icon;
                 const active = tab === t.id;
                 return (
-                  <button key={t.id} type="button" onClick={() => setTab(t.id)}
+                  <Button key={t.id} type="button" onClick={() => setTab(t.id)}
                     className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-extrabold transition-colors ${active ? "bg-neon text-neon-foreground shadow-lg shadow-neon/30" : "text-muted-foreground hover:text-foreground"}`}>
                     <Icon className="h-4 w-4" /> {t.label}
-                  </button>
+                  </Button>
                 );
               })}
             </nav>
             <div className="mt-5">
+              {tab === "catalogue" && <CatalogueTab />}
+              {tab === "settings" && <AppSettingsTab />}
               {tab === "api" && <ApiImportTab />}
               {tab === "manual" && <ManualAddTab />}
               {tab === "plans" && <PlansTab />}

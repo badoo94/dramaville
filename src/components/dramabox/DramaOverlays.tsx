@@ -1,3 +1,5 @@
+import { useNavigate } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -12,7 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { getDramaDetail } from "@/lib/dramabox.functions";
-import { EPISODE_UNLOCK_COST, useAppStore } from "@/lib/app-store";
+import { useAppStore } from "@/lib/app-store";
 import { seriesStructureQuery } from "@/lib/series";
 import type { DramaItem } from "@/lib/dramabox.types";
 import { DramaPlayerCore } from "./DramaPlayerCore";
@@ -35,27 +37,28 @@ function DramaDetailDrawer() {
     closeDetail,
     openPlayer,
     toggleFavorite,
-    toggleDownload,
   } = useAppStore();
 
   const detailQuery = useQuery({
     queryKey: ["dramabox-detail", detailDrama?.bookId, state.customApiKey],
-    queryFn: () =>
-      getDramaDetail({
+    queryFn: () => {
+      if (!detailDrama) throw new Error("Aucune série sélectionnée");
+      return getDramaDetail({
         data: {
-          bookId: detailDrama!.bookId,
+          bookId: detailDrama.bookId,
           ...(state.customApiKey ? { apiKey: state.customApiKey } : {}),
         },
-      }),
+      });
+    },
     enabled: !!detailDrama,
     staleTime: 5 * 60 * 1000,
   });
 
   if (!detailDrama) return null;
 
+  if (detailQuery.isError) return <div className="fixed inset-0 z-40 flex items-center justify-center bg-background p-5"><div className="space-y-3 text-center"><p>Série indisponible.</p><Button onClick={closeDetail}>Fermer</Button></div></div>;
   const drama = detailQuery.data?.drama ?? detailDrama;
   const isFav = state.favorites.some((f) => f.bookId === drama.bookId);
-  const isDownloaded = state.downloads.some((d) => d.bookId === drama.bookId);
   const savedProgress = state.watchHistory[drama.bookId];
 
   return (
@@ -67,14 +70,14 @@ function DramaDetailDrawer() {
       />
       <div className="relative z-10 max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border-t border-border bg-surface p-5 shadow-2xl">
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" />
-        <button
+        <Button
           type="button"
           onClick={closeDetail}
           aria-label="Fermer la fiche"
           className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-surface-elevated text-muted-foreground hover:text-foreground"
         >
           <X className="h-4 w-4" />
-        </button>
+        </Button>
 
         <div className="flex gap-4">
           <img
@@ -126,7 +129,7 @@ function DramaDetailDrawer() {
         )}
 
         <div className="mt-5 flex items-center gap-2">
-          <button
+          <Button
             type="button"
             onClick={() => openPlayer(drama, savedProgress?.episodeIndex ?? 0)}
             className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary py-3 text-xs font-extrabold text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95"
@@ -135,8 +138,8 @@ function DramaDetailDrawer() {
             {savedProgress
               ? `Reprendre l'épisode ${savedProgress.episodeIndex + 1}`
               : "Regarder l'épisode 1"}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => toggleFavorite(drama)}
             aria-label="Ajouter aux favoris"
@@ -147,20 +150,8 @@ function DramaDetailDrawer() {
             }`}
           >
             <Bookmark className={`h-4 w-4 ${isFav ? "fill-current" : ""}`} />
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleDownload(drama)}
-            aria-label="Télécharger hors-ligne"
-            className={`flex h-11 w-11 items-center justify-center rounded-full border ${
-              isDownloaded
-                ? "border-primary bg-primary/15 text-primary"
-                : "border-border bg-surface-elevated text-foreground"
-            }`}
-          >
-            <Download className="h-4 w-4" />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => {
               navigator.clipboard?.writeText(drama.bookName).catch(() => {});
@@ -170,7 +161,7 @@ function DramaDetailDrawer() {
             className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface-elevated text-foreground"
           >
             <Share2 className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
       </div>
     </div>
@@ -198,11 +189,11 @@ function EpisodeNavigator({ drama }: { drama: DramaItem }) {
         <h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Choisir une saison</h3>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {blocks.map((b, i) => (
-            <button key={b.id ?? i} type="button" onClick={() => setSeasonIdx(i)}
+            <Button key={b.id ?? i} type="button" onClick={() => setSeasonIdx(i)}
               className="rounded-xl border border-border bg-surface-elevated p-3 text-left hover:border-neon">
               <span className="block text-sm font-extrabold text-foreground">{b.title}</span>
               <span className="text-[11px] text-muted-foreground">{b.episodes.length} épisodes</span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -216,7 +207,7 @@ function EpisodeNavigator({ drama }: { drama: DramaItem }) {
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{block.title}</h3>
         {withSeasons && (
-          <button type="button" onClick={() => setSeasonIdx(null)} className="text-[11px] font-bold text-primary">‹ Saisons</button>
+          <Button type="button" onClick={() => setSeasonIdx(null)} className="text-[11px] font-bold text-primary">‹ Saisons</Button>
         )}
       </div>
       {block.episodes.length === 0 ? (
@@ -226,11 +217,11 @@ function EpisodeNavigator({ drama }: { drama: DramaItem }) {
           {block.episodes.map((ep, i) => {
             const open = canWatch(drama, ep.chapterIndex, drama.seriesId ? ep.isFree : undefined);
             return (
-              <button key={ep.chapterId} type="button" onClick={() => openPlayer(drama, ep.chapterIndex)} title={ep.chapterName}
+              <Button key={ep.chapterId} type="button" onClick={() => openPlayer(drama, ep.chapterIndex)} title={ep.chapterName}
                 className="relative flex h-10 items-center justify-center rounded-lg border border-border bg-surface-elevated text-xs font-bold text-foreground hover:border-primary">
                 {i + 1}
                 {!open && <Lock className="absolute right-0.5 top-0.5 h-2.5 w-2.5 text-vip" />}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -258,7 +249,7 @@ function VideoPlayerModal() {
 }
 
 function EpisodeDrawer() {
-  const { episodeDrawerDrama, closeEpisodeDrawer, canWatch } = useAppStore();
+  const { episodeDrawerDrama, closeEpisodeDrawer, canWatch, episodeCost } = useAppStore();
   const seriesId = episodeDrawerDrama?.drama.seriesId;
   const structure = useQuery({ ...seriesStructureQuery(seriesId ?? ""), enabled: !!seriesId });
   const flat = (structure.data ?? []).flatMap((b) => b.episodes);
@@ -276,7 +267,8 @@ function EpisodeDrawer() {
   if (!episodeDrawerDrama) return null;
 
   const { drama, currentIndex, onSelect } = episodeDrawerDrama;
-  const activeChunk = chunks[chunkIdx] ?? chunks[0]!;
+  const activeChunk = chunks[chunkIdx] ?? chunks[0];
+  if (!activeChunk) return null;
   const indices = Array.from(
     { length: activeChunk.end - activeChunk.start + 1 },
     (_, i) => activeChunk.start + i,
@@ -299,27 +291,27 @@ function EpisodeDrawer() {
           <span className="rounded-full bg-primary px-3 py-1 text-[11px] font-bold text-primary-foreground">
             En cours
           </span>
-          <button
+          <Button
             type="button"
             onClick={closeEpisodeDrawer}
             aria-label="Fermer"
             className="text-muted-foreground hover:text-foreground"
           >
             <X className="h-4 w-4" />
-          </button>
+          </Button>
         </div>
 
         <div className="mt-4 flex items-center justify-between">
           <span className="text-xs font-extrabold text-primary">Épisodes</span>
           <span className="text-[11px] text-muted-foreground">
-            {seriesId ? "Épisodes VIP : 50 pièces ou abonnement" : "Ép. 1 à 5 gratuits · suivants 50 pièces ou VIP"}
+            {`Épisodes verrouillés : ${episodeCost} points ou VIP`}
           </span>
         </div>
 
         {/* Range tabs */}
         <div className="mt-2.5 flex gap-4 border-b border-border pb-2">
           {chunks.map((c, idx) => (
-            <button
+            <Button
               key={c.start}
               type="button"
               onClick={() => setChunkIdx(idx)}
@@ -328,7 +320,7 @@ function EpisodeDrawer() {
               }`}
             >
               {c.start + 1}-{c.end + 1}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -338,7 +330,7 @@ function EpisodeDrawer() {
             const unlocked = canWatch(drama, epIdx, seriesId ? (flat[epIdx]?.isFree ?? false) : undefined);
             const active = epIdx === currentIndex;
             return (
-              <button
+              <Button
                 key={epIdx}
                 type="button"
                 onClick={() => {
@@ -357,7 +349,7 @@ function EpisodeDrawer() {
                 {!unlocked && (
                   <Lock className="absolute top-1 right-1 h-3 w-3 text-vip" />
                 )}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -367,12 +359,15 @@ function EpisodeDrawer() {
 }
 
 function PaywallModal() {
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
   const {
     state,
     paywallTarget,
     closePaywall,
     unlockEpisodeWithCoins,
     totalCoins,
+    episodeCost,
     setActiveTab,
     closePlayer,
   } = useAppStore();
@@ -380,10 +375,12 @@ function PaywallModal() {
   if (!paywallTarget) return null;
 
   const { drama, episodeIndex, onUnlocked } = paywallTarget;
-  const canAfford = totalCoins >= EPISODE_UNLOCK_COST;
+  const canAfford = totalCoins >= episodeCost;
 
-  function handleCoinUnlock() {
-    const ok = unlockEpisodeWithCoins(drama.bookId, episodeIndex);
+  async function handleCoinUnlock() {
+    setBusy(true);
+    const ok = await unlockEpisodeWithCoins(drama.bookId, episodeIndex);
+    setBusy(false);
     if (ok) {
       closePaywall();
       onUnlocked?.();
@@ -393,21 +390,20 @@ function PaywallModal() {
   function handleVipUnlock() {
     closePaywall();
     closePlayer();
-    setActiveTab("profile");
-    toast("Choisissez une formule dans la Boutique VIP");
+    void navigate({ to: "/tarifs" });
   }
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm">
       <div className="relative w-full max-w-sm rounded-3xl border border-border bg-surface p-5 shadow-2xl">
-        <button
+        <Button
           type="button"
           onClick={closePaywall}
           aria-label="Fermer"
           className="absolute right-4 top-4 text-muted-foreground hover:text-foreground"
         >
           <X className="h-4 w-4" />
-        </button>
+        </Button>
 
         <div className="flex flex-col items-center text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-vip/20 text-vip">
@@ -421,32 +417,32 @@ function PaywallModal() {
           </p>
           <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-surface-elevated px-3 py-1 text-xs font-bold text-foreground">
             <Coins className="h-3.5 w-3.5 text-vip" />
-            Votre solde : {totalCoins.toLocaleString("fr-FR")} pièces
+            Votre solde : {totalCoins.toLocaleString("fr-FR")} points
           </p>
         </div>
 
         <div className="mt-5 space-y-2.5">
-          <button
+          <Button
             type="button"
-            onClick={handleCoinUnlock}
-            disabled={!canAfford}
+            onClick={() => void handleCoinUnlock()}
+            disabled={!canAfford || busy}
             className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 text-xs font-extrabold text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95 disabled:opacity-45"
           >
             <Coins className="h-4 w-4" />
-            Débloquer pour {EPISODE_UNLOCK_COST} pièces
-          </button>
+            Débloquer pour {episodeCost} points
+          </Button>
 
-          <button
+          <Button
             type="button"
             onClick={handleVipUnlock}
             className="flex w-full items-center justify-center gap-2 rounded-full bg-vip py-3 text-xs font-extrabold text-vip-foreground shadow-lg shadow-vip/25 hover:opacity-95"
           >
             <Crown className="h-4 w-4" />
             Voir les abonnements VIP
-          </button>
+          </Button>
 
           {!canAfford && (
-            <button
+            <Button
               type="button"
               onClick={() => {
                 closePaywall();
@@ -455,8 +451,8 @@ function PaywallModal() {
               }}
               className="w-full py-1.5 text-xs font-bold text-primary hover:underline"
             >
-              Gagner ou recharger des pièces
-            </button>
+              Inviter des amis pour gagner des points
+            </Button>
           )}
         </div>
       </div>

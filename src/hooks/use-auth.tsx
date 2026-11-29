@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -26,14 +27,15 @@ const AuthContext = createContext<AuthValue>({ user: null, ready: false, profile
 async function applyPendingReferral() {
   const code = window.localStorage.getItem(REF_STORAGE_KEY);
   if (!code) return;
-  await supabase.rpc("apply_referral", { _code: code });
-  window.localStorage.removeItem(REF_STORAGE_KEY);
+  const { error } = await supabase.rpc("apply_referral", { _code: code });
+  if (!error) window.localStorage.removeItem(REF_STORAGE_KEY);
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const qc = useQueryClient();
+  const router = useRouter();
 
   useEffect(() => {
     // Capture ?ref=CODE from a shared link.
@@ -48,21 +50,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       setUser(session?.user ?? null);
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void qc.invalidateQueries();
       if (event === "SIGNED_IN") {
         applyPendingReferral().finally(() => qc.invalidateQueries({ queryKey: ["profile"] }));
       }
     });
     return () => sub.subscription.unsubscribe();
-  }, [qc]);
+  }, [qc, router]);
 
   const profileQuery = useQuery({
     queryKey: ["profile", user?.id],
     enabled: !!user,
     queryFn: async () => {
+      if (!user) return null;
       const { data, error } = await supabase
         .from("profiles")
         .select("id, display_name, coins, referral_code, vip_afro_until, vip_general_until")
-        .eq("id", user!.id)
+        .eq("id", user.id)
         .maybeSingle();
       if (error) throw error;
       return data as Profile | null;
