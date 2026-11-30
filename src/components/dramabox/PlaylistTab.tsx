@@ -180,7 +180,7 @@ export function PlaylistTab() {
             <EmptyState
               icon={<Download className="h-7 w-7 text-muted-foreground" />}
               title="Aucun téléchargement hors-ligne"
-              description="Ouvrez la fiche d'un drama et touchez Hors-ligne pour simuler son téléchargement."
+              description="Les épisodes autorisés se téléchargent depuis le lecteur vidéo."
               actionLabel="Parcourir le catalogue"
               onAction={() => setActiveTab("home")}
             />
@@ -199,7 +199,7 @@ export function PlaylistTab() {
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate text-sm font-bold text-foreground">{drama.bookName}</h3>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      Prêt hors-ligne (simulé) · 5 ép. gratuits (~48 Mo)
+                      Téléchargement depuis le lecteur
                     </p>
                     <div className="mt-2 flex items-center gap-2">
                       <button
