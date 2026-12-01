@@ -99,7 +99,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
               className="h-9 w-full rounded-full bg-surface-elevated border border-border pl-9 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
             />
             {searchInput && (
-              <Button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setSearchInput("")}
                 aria-label="Effacer la recherche"
@@ -109,7 +109,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
               </Button>
             )}
           </div>
-          <Button
+          <Button variant="ghost"
             type="button"
             onClick={() => void navigate({ to: "/tarifs" })}
             className="flex h-9 shrink-0 items-center gap-1 rounded-full bg-vip/15 border border-vip/35 px-2.5 text-xs font-bold text-vip hover:bg-vip/25 transition-colors"
@@ -124,7 +124,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
           {CATEGORIES.map((cat) => {
             const active = category === cat.id;
             return (
-              <Button
+              <Button variant="ghost"
                 key={cat.id}
                 type="button"
                 onClick={() => setCategory(cat.id)}
@@ -212,7 +212,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
                     {hero.introduction}
                   </p>
                   <div className="mt-1 flex items-center gap-2">
-                    <Button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => openPlayer(hero, 0)}
                       className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-lg shadow-primary/30 hover:opacity-95 transition-opacity"
@@ -220,7 +220,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
                       <Play className="h-3.5 w-3.5 fill-current" />
                       Regarder
                     </Button>
-                    <Button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => openDetail(hero)}
                       className="inline-flex items-center gap-1 rounded-full bg-surface-elevated/90 border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors"
@@ -229,7 +229,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
                     </Button>
                     <div className="ml-auto flex items-center gap-1.5">
                       {heroItems.map((item, i) => (
-                        <Button
+                        <Button variant="ghost"
                           key={item.bookId}
                           type="button"
                           onClick={() => setHeroIdx(i)}
@@ -282,7 +282,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-foreground">
                 <Flame className="h-4 w-4 text-primary" /> En tendance
               </h2>
-              <Button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setActiveTab("ranking")}
                 className="text-xs font-semibold text-primary hover:underline"
@@ -305,7 +305,7 @@ export function HomeTab({ catalog }: { catalog: DramaCatalogResponse }) {
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-foreground">
                 <Sparkles className="h-4 w-4 text-vip" /> Nouveautés DramaBox
               </h2>
-              <Button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setCategory("new")}
                 className="text-xs font-semibold text-primary hover:underline"

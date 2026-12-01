@@ -100,8 +100,8 @@ export function ManualAddTab() {
             <div className="grid grid-cols-[4rem_minmax(0,1fr)_auto_auto] items-center gap-2">
               <input type="number" min={1} value={ep.number} aria-label="Numéro" onChange={(e) => patch(ep.key, { number: Number(e.target.value) })} className="h-9 rounded-lg border border-border bg-surface px-2 text-xs" />
               <input value={ep.title} aria-label="Titre de l'épisode" onChange={(e) => patch(ep.key, { title: e.target.value })} className="h-9 min-w-0 rounded-lg border border-border bg-surface px-2 text-xs" />
-              <Button type="button" onClick={() => patch(ep.key, { isFree: !ep.isFree })} className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${ep.isFree ? "bg-neon/15 text-neon" : "bg-vip/15 text-vip"}`}>{ep.isFree ? "Gratuit" : "VIP"}</Button>
-              <Button type="button" aria-label="Supprimer l'épisode" onClick={() => onChange(list.filter((x) => x.key !== ep.key))} className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
+              <Button variant="ghost" type="button" onClick={() => patch(ep.key, { isFree: !ep.isFree })} className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${ep.isFree ? "bg-neon/15 text-neon" : "bg-vip/15 text-vip"}`}>{ep.isFree ? "Gratuit" : "VIP"}</Button>
+              <Button variant="ghost" type="button" aria-label="Supprimer l'épisode" onClick={() => onChange(list.filter((x) => x.key !== ep.key))} className="text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
             </div>
             {mode === "url" ? (
               <input value={ep.url} placeholder="https://…/video.m3u8 ou .mp4" aria-label="Flux vidéo" onChange={(e) => patch(ep.key, { url: e.target.value })} className="h-9 w-full rounded-lg border border-border bg-surface px-2 text-xs" />
@@ -110,7 +110,7 @@ export function ManualAddTab() {
             )}
           </div>
         ))}
-        <Button type="button" onClick={() => onChange([...list, newEp((list.at(-1)?.number ?? 0) + 1)])} className="flex items-center gap-1 text-xs font-bold text-neon"><Plus className="h-3.5 w-3.5" /> Ajouter un épisode</Button>
+        <Button variant="ghost" type="button" onClick={() => onChange([...list, newEp((list.at(-1)?.number ?? 0) + 1)])} className="flex items-center gap-1 text-xs font-bold text-neon"><Plus className="h-3.5 w-3.5" /> Ajouter un épisode</Button>
       </div>
     );
   }
@@ -126,7 +126,7 @@ export function ManualAddTab() {
         <textarea value={synopsis} onChange={(e) => setSynopsis(e.target.value)} placeholder="Synopsis" aria-label="Synopsis" rows={3} className="w-full rounded-xl border border-border bg-background p-3 text-sm" />
         <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-background p-1">
           {(["url", "upload"] as const).map((m) => (
-            <Button key={m} type="button" onClick={() => setMode(m)} className={`rounded-lg py-2 text-xs font-bold ${mode === m ? "bg-neon text-neon-foreground" : "text-muted-foreground"}`}>{m === "url" ? "Mode URL" : "Mode Téléversement"}</Button>
+            <Button variant="ghost" key={m} type="button" onClick={() => setMode(m)} className={`rounded-lg py-2 text-xs font-bold ${mode === m ? "bg-neon text-neon-foreground" : "text-muted-foreground"}`}>{m === "url" ? "Mode URL" : "Mode Téléversement"}</Button>
           ))}
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
@@ -152,19 +152,19 @@ export function ManualAddTab() {
               <div key={s.key} className="space-y-2 rounded-xl border border-neon/30 p-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-neon">Saison {s.number}</span>
-                  {seasons.length > 1 && <Button type="button" onClick={() => setSeasons(seasons.filter((x) => x.key !== s.key))} className="text-[11px] text-muted-foreground">Retirer</Button>}
+                  {seasons.length > 1 && <Button variant="ghost" type="button" onClick={() => setSeasons(seasons.filter((x) => x.key !== s.key))} className="text-[11px] text-muted-foreground">Retirer</Button>}
                 </div>
                 {renderEpisodes(s.episodes, (l) => setSeasons(seasons.map((x) => (x.key === s.key ? { ...x, episodes: l } : x))))}
               </div>
             ))}
-            <Button type="button" onClick={() => setSeasons([...seasons, { key: k(), number: (seasons.at(-1)?.number ?? 0) + 1, episodes: [newEp(1)] }])} className="flex items-center gap-1 text-xs font-bold text-neon"><Plus className="h-3.5 w-3.5" /> Ajouter une saison</Button>
+            <Button variant="ghost" type="button" onClick={() => setSeasons([...seasons, { key: k(), number: (seasons.at(-1)?.number ?? 0) + 1, episodes: [newEp(1)] }])} className="flex items-center gap-1 text-xs font-bold text-neon"><Plus className="h-3.5 w-3.5" /> Ajouter une saison</Button>
           </div>
         ) : (
           renderEpisodes(episodes, setEpisodes)
         )}
       </section>
 
-      <Button type="submit" disabled={saving} className="h-12 w-full rounded-full bg-neon text-sm font-extrabold text-neon-foreground shadow-lg shadow-neon/30 disabled:opacity-50">
+      <Button variant="ghost" type="submit" disabled={saving} className="h-12 w-full rounded-full bg-neon text-sm font-extrabold text-neon-foreground shadow-lg shadow-neon/30 disabled:opacity-50">
         {saving ? "Publication…" : "Publier la série"}
       </Button>
     </form>

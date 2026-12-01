@@ -8,7 +8,7 @@ import { isActiveUntil, useAuth } from "@/hooks/use-auth";
 import { AuthCard } from "@/components/AuthCard";
 
 export function VipPlansPanel() {
- return <Button asChild className="w-full"><Link to="/tarifs">Voir les abonnements VIP</Link></Button>;
+ return <Button variant="ghost" asChild className="w-full"><Link to="/tarifs">Voir les abonnements VIP</Link></Button>;
 }
 
 export function ReferralPanel() {
@@ -55,7 +55,7 @@ export function ReferralPanel() {
       )}
       <div className="flex gap-2">
         <input readOnly value={link} aria-label="Mon lien de parrainage" className="h-10 min-w-0 flex-1 rounded-full border border-neon/40 bg-background px-3 text-xs text-foreground" />
-        <Button type="button" onClick={() => void copy()} className="flex shrink-0 items-center gap-1 rounded-full bg-neon px-4 text-xs font-extrabold text-neon-foreground">
+        <Button variant="ghost" type="button" onClick={() => void copy()} className="flex shrink-0 items-center gap-1 rounded-full bg-neon px-4 text-xs font-extrabold text-neon-foreground">
           <Copy className="h-3.5 w-3.5" /> Copier
         </Button>
       </div>
@@ -63,7 +63,7 @@ export function ReferralPanel() {
         <a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer" className="rounded-full bg-surface-elevated py-2 text-center text-foreground">WhatsApp</a>
         <a href={`sms:?&body=${encodeURIComponent(msg)}`} className="rounded-full bg-surface-elevated py-2 text-center text-foreground">SMS</a>
         <a href={`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Regarde des séries Afro Drama avec moi !")}`} target="_blank" rel="noreferrer" className="rounded-full bg-surface-elevated py-2 text-center text-foreground">Telegram</a>
-        <Button type="button" onClick={() => { if (navigator.share) void navigator.share({ title: "Afro Drama Hub", text: msg, url: link }).catch(() => {}); else void copy(); }} className="flex items-center justify-center gap-1 rounded-full bg-surface-elevated py-2 text-foreground">
+        <Button variant="ghost" type="button" onClick={() => { if (navigator.share) void navigator.share({ title: "Afro Drama Hub", text: msg, url: link }).catch(() => {}); else void copy(); }} className="flex items-center justify-center gap-1 rounded-full bg-surface-elevated py-2 text-foreground">
           <Share2 className="h-3 w-3" /> Plus
         </Button>
       </div>
@@ -86,7 +86,7 @@ export function AccountStatus() {
           {isActiveUntil(profile?.vip_general_until) && <span className="inline-flex items-center gap-1 text-vip"><Crown className="h-3 w-3" /> Général VIP</span>}
         </p>
       </div>
-      <Button type="button" onClick={() => void signOut()} aria-label="Se déconnecter" className="shrink-0 text-muted-foreground hover:text-foreground">
+      <Button variant="ghost" type="button" onClick={() => void signOut()} aria-label="Se déconnecter" className="shrink-0 text-muted-foreground hover:text-foreground">
         <LogOut className="h-4 w-4" />
       </Button>
     </div>

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import { catalogItem, filterCatalog } from './catalog';
-import { sourceVisible } from './settings';
+import { sourceVisible } from './catalogue-rules';
 import type { DramaCatalogResponse, DramaDetailResponse, DramaEpisodesResponse, DramaItem, DramaSearchResponse } from './dramabox.types';
 type Client = SupabaseClient<Database>;
 const fields = 'id, title, category, synopsis, poster_url, episode_count, has_seasons, source, download_enabled' as const;

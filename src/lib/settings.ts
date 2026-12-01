@@ -10,9 +10,4 @@ export const plansQuery = queryOptions({queryKey:['plans'], queryFn:async()=>{
  const {data,error}=await supabase.from('plans').select('*').order('sort_order');
  if(error) throw error; return data;
 }});
-export function sourceVisible(source:string, settings:Pick<AppSettings,'api_visible'|'manual_visible'>) {
- return source==='manual' ? settings.manual_visible : settings.api_visible;
-}
-export function safePaymentUrl(value:string):string|null {
- try {const url=new URL(value); return url.protocol==='https:' && !url.username && !url.password ? url.href : null;} catch {return null;}
-}
+export { sourceVisible, safePaymentUrl } from './catalogue-rules';

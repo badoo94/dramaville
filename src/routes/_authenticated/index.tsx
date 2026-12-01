@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Bookmark, Flame, Home, Trophy, User } from "lucide-react";
@@ -67,7 +68,7 @@ function DramaBoxShell() {
       <main className="mx-auto w-full max-w-5xl">
         {activeTab === "home" && <HomeTab catalog={catalog} />}
         {activeTab === "foryou" && <ForYouTab catalog={catalog} />}
-        {activeTab === "playlist" && <PlaylistTab />}
+        {activeTab === "playlist" && <PlaylistTab catalog={catalog} />}
         {activeTab === "ranking" && <RankingTab catalog={catalog} />}
         {activeTab === "profile" && <ProfileTab />}
       </main>
@@ -82,18 +83,18 @@ function DramaBoxShell() {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
             return (
-              <button
+              <Button variant="ghost"
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition-colors ${
+                className={`h-full w-full flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition-colors ${
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Icon className={`h-5 w-5 ${active ? "scale-105" : ""}`} />
                 <span>{tab.label}</span>
-              </button>
+              </Button>
             );
           })}
         </div>

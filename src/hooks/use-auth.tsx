@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       void router.invalidate();
       if (event !== "SIGNED_OUT") void qc.invalidateQueries();
       if (event === "SIGNED_IN") {
-        applyPendingReferral().finally(() => qc.invalidateQueries({ queryKey: ["profile"] }));
+        window.setTimeout(() => { void applyPendingReferral().finally(() => qc.invalidateQueries({ queryKey: ["profile"] })); }, 0);
       }
     });
     return () => sub.subscription.unsubscribe();

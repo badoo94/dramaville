@@ -81,7 +81,7 @@ function AdminPage() {
           <div className="mt-8 rounded-2xl border border-border bg-surface p-5 text-center">
             <p className="text-sm">Ce compte n'a pas accès à la console.</p>
             {roleQuery.data && !roleQuery.data.adminExists && (
-              <Button
+              <Button variant="ghost"
                 type="button"
                 onClick={async () => {
                   const { data } = await supabase.rpc("claim_first_admin");
@@ -101,7 +101,7 @@ function AdminPage() {
                 const Icon = t.icon;
                 const active = tab === t.id;
                 return (
-                  <Button key={t.id} type="button" onClick={() => setTab(t.id)}
+                  <Button variant="ghost" key={t.id} type="button" onClick={() => setTab(t.id)}
                     className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-extrabold transition-colors ${active ? "bg-neon text-neon-foreground shadow-lg shadow-neon/30" : "text-muted-foreground hover:text-foreground"}`}>
                     <Icon className="h-4 w-4" /> {t.label}
                   </Button>

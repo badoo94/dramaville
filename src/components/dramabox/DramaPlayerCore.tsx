@@ -315,7 +315,7 @@ export function DramaPlayerCore({
       <div className="relative z-20 flex items-center justify-between px-4 pt-3 pb-2">
         <div className="flex items-center gap-2 min-w-0">
           {onBack && (
-            <Button
+            <Button variant="ghost"
               type="button"
               onClick={onBack}
               aria-label="Retour"
@@ -331,7 +331,7 @@ export function DramaPlayerCore({
         <div className="flex items-center gap-1.5">
           <Button variant="ghost" size="icon" title="Écran épuré · double-clic pour restaurer" aria-label="Écran épuré" onClick={() => setClean(true)}><EyeOff /></Button>
           {drama.downloadEnabled && <Button variant="ghost" size="icon" title="Télécharger cet épisode" aria-label="Télécharger cet épisode" disabled={downloading || !unlocked || !activeVideoUrl || isHls(activeVideoUrl)} onClick={() => void download()}><Download /></Button>}
-          <Button
+          <Button variant="ghost"
             type="button"
             onClick={() =>
               setQuality((q) => (q === "720p" ? "1080p" : q === "1080p" ? "540p" : "720p"))
@@ -340,14 +340,14 @@ export function DramaPlayerCore({
           >
             {quality}
           </Button>
-          <Button
+          <Button variant="ghost"
             type="button"
             onClick={() => setSpeedIdx((i) => (i + 1) % SPEEDS.length)}
             className="rounded-md bg-background/60 border border-border px-2 py-1 text-[10px] font-bold text-foreground backdrop-blur-sm hover:bg-background/80"
           >
             {speed}x
           </Button>
-          <Button
+          <Button variant="ghost"
             type="button"
             onClick={handleFullscreen}
             aria-label="Plein écran"
@@ -361,7 +361,7 @@ export function DramaPlayerCore({
       {/* Center Play / Unlock overlay */}
       <div className="relative z-10 flex flex-1 items-center justify-center pointer-events-none">
         {!unlocked ? (
-          <Button
+          <Button variant="ghost"
             type="button"
             onClick={() => openPaywall(drama, epIndex, () => setEpIndex(epIndex))}
             className="pointer-events-auto flex flex-col items-center gap-2 rounded-2xl bg-surface/90 border border-primary/40 px-6 py-4 text-center backdrop-blur-md shadow-2xl"
@@ -375,7 +375,7 @@ export function DramaPlayerCore({
             </span>
           </Button>
         ) : !isPlaying ? (
-          <Button
+          <Button variant="ghost"
             type="button"
             onClick={togglePlay}
             aria-label="Lire la vidéo"
@@ -388,7 +388,7 @@ export function DramaPlayerCore({
 
       {/* Right vertical action stack */}
       <div className="absolute right-3 bottom-44 z-20 flex flex-col items-center gap-4">
-        <Button
+        <Button variant="ghost"
           type="button"
           onClick={() => toggleLike(drama.bookId)}
           className="flex flex-col items-center gap-0.5 text-foreground"
@@ -403,7 +403,7 @@ export function DramaPlayerCore({
           <span className="text-[10px] font-semibold">{isLiked ? "52,4K" : "52,3K"}</span>
         </Button>
 
-        <Button
+        <Button variant="ghost"
           type="button"
           onClick={() => setCommentsOpen(true)}
           className="flex flex-col items-center gap-0.5 text-foreground"
@@ -414,7 +414,7 @@ export function DramaPlayerCore({
           <span className="text-[10px] font-semibold">{comments.length}</span>
         </Button>
 
-        <Button
+        <Button variant="ghost"
           type="button"
           onClick={() => toggleFavorite(drama)}
           className="flex flex-col items-center gap-0.5 text-foreground"
@@ -429,7 +429,7 @@ export function DramaPlayerCore({
           <span className="text-[10px] font-semibold">Favoris</span>
         </Button>
 
-        <Button
+        <Button variant="ghost"
           type="button"
           onClick={handleShare}
           className="flex flex-col items-center gap-0.5 text-foreground"
@@ -440,7 +440,7 @@ export function DramaPlayerCore({
           <span className="text-[10px] font-semibold">Partager</span>
         </Button>
 
-        <Button
+        <Button variant="ghost"
           type="button"
           onClick={() => openEpisodeDrawer(drama, epIndex, selectEpisode)}
           className="flex flex-col items-center gap-0.5 text-foreground"
@@ -474,7 +474,7 @@ export function DramaPlayerCore({
                 Épisode suivant dans {countdown}s
               </span>
             </div>
-            <Button
+            <Button variant="ghost"
               type="button"
               onClick={() => setCountdown(null)}
               className="text-xs font-bold text-muted-foreground hover:text-foreground"
@@ -495,7 +495,7 @@ export function DramaPlayerCore({
             </span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Button
+            <Button variant="ghost"
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause" : "Lecture"}
@@ -516,7 +516,7 @@ export function DramaPlayerCore({
                 background: `linear-gradient(to right, var(--primary) ${progressPct}%, rgba(255,255,255,0.22) ${progressPct}%)`,
               }}
             />
-            <Button
+            <Button variant="ghost"
               type="button"
               onClick={() => setIsMuted((m) => !m)}
               aria-label={isMuted ? "Activer le son" : "Couper le son"}
@@ -533,7 +533,7 @@ export function DramaPlayerCore({
             if (nextIdx >= totalCount) return null;
             const nextUnlocked = canWatch(drama, nextIdx, freeAt(nextIdx));
             return (
-              <Button
+              <Button variant="ghost"
                 key={nextIdx}
                 type="button"
                 onClick={() => selectEpisode(nextIdx)}
@@ -544,7 +544,7 @@ export function DramaPlayerCore({
               </Button>
             );
           })}
-          <Button
+          <Button variant="ghost"
             type="button"
             onClick={() => openEpisodeDrawer(drama, epIndex, selectEpisode)}
             className="ml-auto inline-flex items-center gap-1 rounded-lg bg-primary/20 border border-primary/40 px-3 py-1.5 text-[11px] font-bold text-primary hover:bg-primary/30"
@@ -561,7 +561,7 @@ export function DramaPlayerCore({
             <h3 className="text-sm font-bold text-foreground">
               Commentaires ({comments.length})
             </h3>
-            <Button
+            <Button variant="ghost"
               type="button"
               onClick={() => setCommentsOpen(false)}
               aria-label="Fermer les commentaires"
@@ -586,7 +586,7 @@ export function DramaPlayerCore({
               placeholder="Ajouter un commentaire..."
               className="h-9 flex-1 rounded-full bg-surface-elevated border border-border px-3.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
             />
-            <Button
+            <Button variant="ghost"
               type="submit"
               aria-label="Envoyer"
               className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground"

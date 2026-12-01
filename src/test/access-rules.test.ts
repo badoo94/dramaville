@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasVipAccess, isEpisodeUnlocked } from "@/lib/app-store";
+import { DEFAULT_STATE, hasVipAccess, isEpisodeUnlocked } from "@/lib/app-store";
 import { scopeForCategory } from "@/lib/series";
 
 const now = Date.parse("2026-11-27T12:00:00Z");
@@ -7,6 +7,12 @@ const future = "2026-12-04T12:00:00Z";
 const past = "2026-11-20T12:00:00Z";
 
 describe("VIP plans per catalogue", () => {
+  it("starts without simulated or purchased points", () => {
+    expect(DEFAULT_STATE.coins).toBe(0);
+  });
+  it("a browser VIP flag never grants access", () => {
+    expect(hasVipAccess("general", { localVip: true, afroUntil: null, generalUntil: null }, now)).toBe(false);
+  });
   it("Afro Drama plan unlocks Afro Drama series only", () => {
     const access = { localVip: false, afroUntil: future, generalUntil: null };
     expect(hasVipAccess("afro", access, now)).toBe(true);

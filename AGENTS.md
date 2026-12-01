@@ -36,8 +36,15 @@ use the editor.
 - The 23-provider route registry is `src/lib/apishort-registry.json`; endpoint choice is derived from it in `src/lib/apishort.ts`. Why: keep routes data-driven.
 - VIP is scoped: Afro Drama plan unlocks series whose category contains "Afro"; General plan unlocks the rest (`hasVipAccess`). Why: two catalogues, four plans.
 - Uploaded media goes to the private `media` bucket, served via long-lived signed URLs (public buckets are blocked in this workspace).
-- Plan crediting and referral rewards run only in SECURITY DEFINER SQL functions (`grant_plan`, `apply_referral`, `spend_coins`); profiles' coins/VIP columns are not client-writable.
+- Plan crediting, referral rewards and episode debits run only in SECURITY DEFINER SQL functions (`grant_plan`, `apply_referral`, `unlock_episode`); profiles' coins/VIP columns are not client-writable.
 
-- Public catalogue, search, detail and episode server functions use a publishable Cloud client and published-only reads, never APIShort. Why: visitor actions must not consume provider quota.
+- Catalogue, search, detail and episode server functions use authenticated Cloud clients and published/source-enabled reads, never APIShort. Why: the whole catalogue now requires sign-in without consuming provider quota.
 - APIShort health is persisted from explicit admin requests only; missing provider quota/reset fields stay unknown. Why: status views must not consume calls or fabricate balances.
 - APIShort imports use the authenticated atomic import_apishort_series SQL function, rejecting missing/incomplete episode URLs before saving. Why: failed imports must not publish unusable series or destroy earlier episodes.
+
+- All catalogue and admin pages live under the client-only authenticated layout; auth remains public. Why: browser sessions cannot be checked during SSR.
+- Episode metadata comes from watch_episodes with locked video URLs redacted; unlock_episode atomically debits configured points and saves account entitlements. Why: browser storage never grants paid access.
+- Global source switches do not overwrite individual publication flags. Why: re-enabling a source preserves series-specific decisions.
+- PlanSuccess never credits VIP on navigation; grant_plan is restricted until verified payment integration exists. Why: a hidden URL is not payment proof.
+- Media uploads share uploadMedia and remain in the private media bucket; downloads require both series permission and episode access. Why: controls use the same authorization rules as viewing.
+- Shared visibility/payment URL rules stay in a browser-safe pure module. Why: server catalogue helpers must not import the browser Cloud client.
