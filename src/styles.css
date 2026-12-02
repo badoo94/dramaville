@@ -173,7 +173,5 @@
   }
 }
 
-:root { --google-background: #131314; --google-border: #8e918f; --google-text: #e3e3e3; }
-.google-signin { background: var(--google-background); border-color: var(--google-border); color: var(--google-text); }
 .player-clean > :not(.player-surface) { display: none; }
 .player-clean .player-shade { display: none; }
