@@ -261,7 +261,6 @@ export function DramaPlayerCore({
 
   const isLiked = state.likedIds.includes(drama.bookId);
   const isFav = state.favorites.some((f) => f.bookId === drama.bookId);
-  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
     <div
@@ -330,7 +329,7 @@ export function DramaPlayerCore({
         </div>
         <div className="flex items-center gap-1.5">
           <Button variant="ghost" size="icon" title="Écran épuré · double-clic pour restaurer" aria-label="Écran épuré" onClick={() => setClean(true)}><EyeOff /></Button>
-          {drama.downloadEnabled && <Button variant="ghost" size="icon" title="Télécharger cet épisode" aria-label="Télécharger cet épisode" disabled={downloading || !unlocked || !activeVideoUrl || isHls(activeVideoUrl)} onClick={() => void download()}><Download /></Button>}
+          {drama.downloadEnabled && <Button variant="ghost" size="icon" title={isHls(activeVideoUrl) ? "Ce flux vidéo ne propose pas de fichier téléchargeable" : "Télécharger cet épisode"} aria-label="Télécharger cet épisode" disabled={downloading || !unlocked || !activeVideoUrl || isHls(activeVideoUrl)} onClick={() => void download()}><Download /></Button>}
           <Button variant="ghost"
             type="button"
             onClick={() =>
@@ -512,9 +511,6 @@ export function DramaPlayerCore({
               onChange={(e) => handleSeek(Number(e.target.value))}
               aria-label="Progression vidéo"
               className="h-1.5 flex-1 cursor-pointer accent-primary"
-              style={{
-                background: `linear-gradient(to right, var(--primary) ${progressPct}%, rgba(255,255,255,0.22) ${progressPct}%)`,
-              }}
             />
             <Button variant="ghost"
               type="button"

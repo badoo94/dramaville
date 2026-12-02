@@ -6,11 +6,11 @@ export const Route = createFileRoute("/_authenticated/succès-afrodrama-semaine"
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Paiement Afro Drama hebdomadaire confirmé — Afro Drama Hub" },
+      { title: "Paiement Afro Drama hebdomadaire — Vérification — Afro Drama Hub" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "description", content: "Confirmation du paiement et activation de votre accès VIP Afro Drama hebdomadaire." },
-      { property: "og:title", content: "Paiement Afro Drama hebdomadaire confirmé — Afro Drama Hub" },
-      { property: "og:description", content: "Confirmation du paiement et activation de votre accès VIP Afro Drama hebdomadaire." },
+      { name: "description", content: "Vérification du paiement pour votre accès VIP Afro Drama hebdomadaire." },
+      { property: "og:title", content: "Paiement Afro Drama hebdomadaire — Vérification — Afro Drama Hub" },
+      { property: "og:description", content: "Vérification du paiement pour votre accès VIP Afro Drama hebdomadaire." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

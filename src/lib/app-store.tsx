@@ -29,7 +29,7 @@ interface AppStoreValue {
  playerTarget:Target|null;openPlayer:(drama:DramaItem,index?:number)=>void;closePlayer:()=>void;
  episodeDrawerDrama:DrawerTarget|null;openEpisodeDrawer:(drama:DramaItem,index:number,onSelect:(idx:number)=>void)=>void;closeEpisodeDrawer:()=>void;
  paywallTarget:PaywallTarget|null;openPaywall:(drama:DramaItem,index:number,onUnlocked?:()=>void)=>void;closePaywall:()=>void;
- toggleFavorite:(drama:DramaItem)=>void;toggleLike:(id:string)=>void;toggleDownload:(drama:DramaItem)=>void;
+ toggleFavorite:(drama:DramaItem)=>void;toggleLike:(id:string)=>void;
  recordProgress:(drama:DramaItem,index:number,time:number,duration:number)=>void;removeHistory:(id:string)=>void;
  unlockEpisodeWithCoins:(id:string,index:number)=>Promise<boolean>;totalCoins:number;episodeCost:number;
  vipFor:(drama:DramaItem)=>boolean;canWatch:(drama:DramaItem,index:number,isFree?:boolean)=>boolean;
@@ -67,7 +67,6 @@ export function AppStoreProvider({children}:{children:ReactNode}){
   paywallTarget,openPaywall:(drama,episodeIndex,onUnlocked)=>setPaywallTarget({drama,episodeIndex,...(onUnlocked?{onUnlocked}:{})}),closePaywall:()=>setPaywallTarget(null),
   toggleFavorite:drama=>setState(prev=>({...prev,favorites:prev.favorites.some(d=>d.bookId===drama.bookId)?prev.favorites.filter(d=>d.bookId!==drama.bookId):[drama,...prev.favorites]})),
   toggleLike:id=>setState(prev=>({...prev,likedIds:prev.likedIds.includes(id)?prev.likedIds.filter(x=>x!==id):[...prev.likedIds,id]})),
-  toggleDownload:()=>toast('Le téléchargement est disponible depuis un épisode autorisé.'),
   recordProgress:(drama,episodeIndex,currentTime,duration)=>setState(prev=>({...prev,watchHistory:{...prev.watchHistory,[drama.bookId]:{drama,episodeIndex,currentTime,duration,updatedAt:Date.now()}}})),
   removeHistory:id=>setState(prev=>{const watchHistory={...prev.watchHistory};delete watchHistory[id];return {...prev,watchHistory};}),
   unlockEpisodeWithCoins,totalCoins:profile?.coins??0,episodeCost:settings.data?.episode_cost??EPISODE_UNLOCK_COST,vipFor,canWatch,setCustomApiKey:()=>{},

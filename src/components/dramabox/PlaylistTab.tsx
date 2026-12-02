@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import type { DramaCatalogResponse } from "@/lib/dramabox.types";
 import { useMemo, useState } from "react";
-import { Bookmark, Clock, Download, Play, Trash2 } from "lucide-react";
+import { Bookmark, Clock, Play, Trash2 } from "lucide-react";
 import { useAppStore } from "@/lib/app-store";
 
-type SubTab = "history" | "favorites" | "offline";
+type SubTab = "history" | "favorites";
 
 export function PlaylistTab({ catalog }: { catalog: DramaCatalogResponse }) {
   const {
@@ -12,7 +12,6 @@ export function PlaylistTab({ catalog }: { catalog: DramaCatalogResponse }) {
     openPlayer,
     openDetail,
     toggleFavorite,
-    toggleDownload,
     removeHistory,
     setActiveTab,
   } = useAppStore();
@@ -178,54 +177,7 @@ export function PlaylistTab({ catalog }: { catalog: DramaCatalogResponse }) {
           )
         )}
 
-        {subTab === "offline" && (
-          state.downloads.length === 0 ? (
-            <EmptyState
-              icon={<Download className="h-7 w-7 text-muted-foreground" />}
-              title="Aucun téléchargement hors-ligne"
-              description="Les épisodes autorisés se téléchargent depuis le lecteur vidéo."
-              actionLabel="Parcourir le catalogue"
-              onAction={() => setActiveTab("home")}
-            />
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {state.downloads.map((drama) => (
-                <div
-                  key={drama.bookId}
-                  className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3"
-                >
-                  <img
-                    src={drama.coverUrl}
-                    alt={drama.bookName}
-                    className="h-20 w-14 shrink-0 rounded-lg object-cover"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-bold text-foreground">{drama.bookName}</h3>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      Téléchargement depuis le lecteur
-                    </p>
-                    <div className="mt-2 flex items-center gap-2">
-                      <Button variant="ghost"
-                        type="button"
-                        onClick={() => openPlayer(drama, 0)}
-                        className="rounded-full bg-primary px-3 py-1 text-[11px] font-bold text-primary-foreground"
-                      >
-                        Lire
-                      </Button>
-                      <Button variant="ghost"
-                        type="button"
-                        onClick={() => toggleDownload(drama)}
-                        className="rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:text-destructive"
-                      >
-                        Supprimer
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )
-        )}
+
       </div>
     </div>
   );
